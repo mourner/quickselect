@@ -3,6 +3,8 @@
  * Rearranges items so that all items in the [left, k] are the smallest.
  * The k-th element will have the (k - left + 1)-th smallest value in [left, right].
  *
+ * Invalid indices leave the array unchanged.
+ *
  * @template T
  * @param {T[]} arr the array to partially sort (in place)
  * @param {number} k middle index for partial sorting (as defined above)
@@ -11,6 +13,9 @@
  * @param {(a: T, b: T) => number} [compare = (a, b) => a - b] compare function
  */
 export default function quickselect(arr, k, left = 0, right = arr.length - 1, compare = defaultCompare) {
+
+    if (!Number.isInteger(k) || !Number.isInteger(left) || !Number.isInteger(right) ||
+        left < 0 || right >= arr.length || k < left || k > right) return;
 
     while (right > left) {
         if (right - left > 600) {
